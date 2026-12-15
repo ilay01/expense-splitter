@@ -1,32 +1,28 @@
-# React + TypeScript + Vite
+# Expense Splitter
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A web app for groups to record shared expenses and see who owes whom how much.
 
-Currently, two official plugins are available:
+The app is built by a software factory: humans write the spec and plan, and Claude implements individual GitHub issues as pull requests. See [CLAUDE.md](CLAUDE.md) for the project rules.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- TypeScript, React, Vite
+- Vitest for unit tests
+- oxlint for linting
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the Oxlint configuration
+Install dependencies exactly as pinned in the lockfile:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+bun ci
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Commands
+
+| Command         | Description                          |
+| --------------- | ------------------------------------ |
+| `bun run dev`   | Start the dev server                 |
+| `bun run lint`  | Lint the code with oxlint            |
+| `bun run test`  | Run the Vitest tests once            |
+| `bun run build` | Typecheck and create a production build |
