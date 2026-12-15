@@ -1,5 +1,6 @@
 # Deterministic quality gate: runs on every pull request and on pushes to main.
 # The job name "ci" is the required status check in setup/ruleset-main.json.
+# Bun = package manager and script runner; Node = runtime for Vite, TypeScript and Vitest.
 name: CI
 
 on:
@@ -25,9 +26,13 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
-          cache: npm
+          package-manager-cache: false # Bun manages dependencies, not npm
 
-      - run: npm ci
-      - run: npm run lint
-      - run: npm test
-      - run: npm run build
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
+
+      - run: bun ci
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
