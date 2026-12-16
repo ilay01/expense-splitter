@@ -11,6 +11,9 @@ on:
 permissions:
   contents: read
 
+env:
+  OPENSPEC_TELEMETRY: "0" # no usage stats from CI
+
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -36,3 +39,4 @@ jobs:
       - run: bun run lint
       - run: bun run test
       - run: bun run build
+      - run: bun run spec:validate

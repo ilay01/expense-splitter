@@ -1,0 +1,20 @@
+schema: spec-driven
+skillsScope: project
+
+# Gilt für alle Artefakte (proposal, specs, design, tasks) und für apply/archive.
+context: |
+  Schreibe alle Artefakte auf Deutsch.
+  Behalte die OpenSpec-Schlüsselwörter auf Englisch, sonst schlägt die Validierung fehl:
+  "## ADDED Requirements", "### Requirement:", "#### Scenario:" sowie **GIVEN**, **WHEN**, **THEN**, **AND**.
+  Jede Anforderung enthält die Formulierung "MUSS (MUST)".
+  Produkt: Expense Splitter, eine Web-App ohne Backend. Daten liegen nur im Browser (localStorage).
+  Geldbeträge sind ganze Zahlen in Cent. Einzige Währung ist EUR.
+  Die Oberfläche ist auf Deutsch, Beträge im deutschen Format (1.234,56 €).
+
+rules:
+  proposal:
+    - Nenne ausdrücklich, was nicht zum Umfang gehört.
+  tasks:
+    - Jede Aufgabe ist in einem eigenen Pull Request umsetzbar (Richtwert unter 300 geänderte Zeilen).
+    - Jede Aufgabe nennt prüfbare Abnahmekriterien und die nötigen Tests.
+    - Reihenfolge - zuerst reine Geschäftslogik mit Vitest-Tests, dann Speicherung, dann Oberfläche.
